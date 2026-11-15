@@ -10,7 +10,6 @@ import Text from "@moonlight-mod/wp/discord/design/components/Text/Text";
 import Tooltip from "@moonlight-mod/wp/discord/design/components/Tooltip/web/VoidTooltip";
 import BuildOverrideClasses from "@moonlight-mod/wp/discord/modules/build_overrides/web/BuildOverride.css";
 import DiscoveryClasses from "@moonlight-mod/wp/discord/modules/discovery/web/Discovery.css";
-import AppCardClasses from "@moonlight-mod/wp/discord/modules/guild_settings/web/AppCard.css";
 import AngleBracketsIcon from "@moonlight-mod/wp/discord/modules/icons/web/AngleBracketsIcon";
 import ChannelListIcon from "@moonlight-mod/wp/discord/modules/icons/web/ChannelListIcon";
 import DownloadIcon from "@moonlight-mod/wp/discord/modules/icons/web/DownloadIcon";
@@ -109,8 +108,8 @@ export default function ExtensionCard({ uniqueId, selectTag }: { uniqueId: numbe
   if (ext == null) return;
 
   return (
-    <Card editable={true} className={`${AppCardClasses.card} moonbase-extension-card`}>
-      <div className={`${AppCardClasses.cardHeader} moonbase-extension-card-header`}>
+    <Card editable={true} className="moonbase-extension-card">
+      <div className="moonbase-extension-card-header">
         <Flex direction={Flex.Direction.VERTICAL}>
           <Flex direction={Flex.Direction.HORIZONTAL} align={Flex.Align.CENTER}>
             <Text variant="text-md/semibold">{ext.manifest?.meta?.name ?? ext.id}</Text>

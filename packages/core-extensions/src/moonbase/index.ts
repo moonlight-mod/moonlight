@@ -47,7 +47,6 @@ export const webpackModules: Record<string, ExtensionWebpackModule> = {
       { id: "discord/design/components/Modal/web/LegacyModal" },
       { ext: "moonbase", id: "stores" },
       { ext: "moonbase", id: "ThemeDarkIcon" },
-      { id: "discord/modules/guild_settings/web/AppCard.css" },
       { ext: "contextMenu", id: "contextMenu" },
       { id: "discord/modules/modals/Modals" },
       "Masks.PANEL_BUTTON",

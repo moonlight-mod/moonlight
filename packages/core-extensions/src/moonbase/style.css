@@ -108,8 +108,18 @@ textarea.moonbase-resizeable {
 .moonbase-extension-card {
   padding: 0;
   gap: 0;
+  display: flex;
+  flex-direction: column;
+  margin-bottom: 1rem;
+  border-color: var(--border-subtle);
+  overflow: hidden;
 }
 .moonbase-extension-card-header {
+  align-items: center;
+  background-color: var(--background-mod-normal);
+  display: flex;
+  justify-content: space-between;
+  padding: 1rem;
   border-top-left-radius: var(--radius-xs);
   border-top-right-radius: var(--radius-xs);
 }
