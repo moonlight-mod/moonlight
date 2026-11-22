@@ -256,7 +256,8 @@ export const spacepack: Spacepack = {
       return Promise.reject("Module ID match failed");
     }
 
-    await Promise.all(chunkIds.map((c) => webpackRequire.e(c)));
+    await Promise.all(chunkIds.map((c) => webpackRequire.e(parseInt(c, 10))));
+
     return webpackRequire(moduleId);
   },
 
