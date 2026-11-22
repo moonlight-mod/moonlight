@@ -6,7 +6,6 @@ import Popout from "@moonlight-mod/wp/discord/design/components/Popout/web/Popou
 import Text from "@moonlight-mod/wp/discord/design/components/Text/Text";
 import Tooltip from "@moonlight-mod/wp/discord/design/components/Tooltip/web/VoidTooltip";
 import TagItem from "@moonlight-mod/wp/discord/modules/forums/web/Tag";
-import ArrowsUpDownIcon from "@moonlight-mod/wp/discord/modules/icons/web/ArrowsUpDownIcon";
 import ChevronSmallDownIcon from "@moonlight-mod/wp/discord/modules/icons/web/ChevronSmallDownIcon";
 import ChevronSmallUpIcon from "@moonlight-mod/wp/discord/modules/icons/web/ChevronSmallUpIcon";
 import RetryIcon from "@moonlight-mod/wp/discord/modules/icons/web/RetryIcon";
@@ -35,12 +34,15 @@ export const defaultFilter = 127 as Filter;
 let HeaderClasses: any;
 let ForumsClasses: any;
 let SortMenuClasses: any;
+let ArrowsUpDownIcon: any;
+// TODO(adryd): weird race condition crash
 spacepack
-  .lazyLoad('"Missing channel in Channel.openChannelContextMenu"', /e\("(\d+)"\)/g, /webpackId:(\d+?),/)
+  .lazyLoad('"Missing channel in Channel.openChannelContextMenu"', /t\.e\((\d+)\)/g, /webpackId:(\d+?),/)
   .then(() => {
     ForumsClasses = spacepack.require("discord/modules/forums/web/Forums.css");
     HeaderClasses = spacepack.require("discord/modules/forums/web/Header.css");
     SortMenuClasses = spacepack.require("discord/modules/forums/web/SortMenu.css");
+    ArrowsUpDownIcon = spacepack.require("discord/modules/icons/web/ArrowsUpDownIcon").default;
   });
 
 function toggleTag(selectedTags: Set<string>, setSelectedTags: (tags: Set<string>) => void, tag: string) {
