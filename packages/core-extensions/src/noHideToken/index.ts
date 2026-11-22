@@ -2,9 +2,9 @@ import type { Patch } from "@moonlight-mod/types";
 
 export const patches: Patch[] = [
   {
-    find: "hideToken:()=>",
+    find: "hideToken:function(){",
     replace: {
-      match: /hideToken:\(\)=>.+?,/,
+      match: /hideToken:function\(\){.+?},/,
       replacement: `hideToken:()=>{},`
     }
   },
@@ -14,7 +14,7 @@ export const patches: Patch[] = [
   {
     find: ".Messages.SELF_XSS_HEADER)",
     replace: {
-      match: /null\!=\i&&"0\.0\.0"===\i\.app\.getVersion\(\)/,
+      match: /null==\i\|\|"0\.0\.0"!==\i\.app\.getVersion\(\)/,
       replacement: "true"
     }
   }
