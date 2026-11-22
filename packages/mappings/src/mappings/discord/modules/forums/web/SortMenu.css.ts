@@ -12,7 +12,8 @@ register((moonmap) => {
     name,
     // theres no way to have this actually be non-breaking anymore, this is the only class
     // there are currently 37 modules that are just a single class of container
-    find: '"container_f8b2d2"',
+    // adryd: you can find this class on the popout for the sort menu on forum channels
+    find: '"container_medo7F"',
     process({ id }) {
       moonmap.addModule(id, name);
 
