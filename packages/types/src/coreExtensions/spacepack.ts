@@ -90,10 +90,10 @@ export type Spacepack = {
    * Lazy load a Webpack module.
    * @param find A list of finds to discover a target module with
    * @param chunk A RegExp to match chunks to load
-   * @param module A RegExp to match the target Webpack module
+   * @param module A RegExp to match the zz Webpack module
    * @returns The target Webpack module
    */
-  lazyLoad: (find: string | RegExp | (string | RegExp)[], chunk: RegExp, module: RegExp) => Promise<any>;
+  lazyLoad: (find: string | RegExp | (string | RegExp)[], chunk: RegExp, module?: RegExp) => Promise<any>;
 
   /**
    * Filter a list of Webpack modules to "real" ones from the Discord client.

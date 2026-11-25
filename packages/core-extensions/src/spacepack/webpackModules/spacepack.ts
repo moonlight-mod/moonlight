@@ -224,9 +224,8 @@ export const spacepack: Spacepack = {
     return ret;
   },
 
-  async lazyLoad(find: string | RegExp | (string | RegExp)[], chunk: RegExp, module: RegExp) {
+  async lazyLoad(find: string | RegExp | (string | RegExp)[], chunk: RegExp, module?: RegExp) {
     chunk = processFind(chunk);
-    module = processFind(module);
 
     const mod = Array.isArray(find) ? spacepack.findByCode(...find) : spacepack.findByCode(find);
     if (mod.length < 1) {
@@ -250,15 +249,20 @@ export const spacepack: Spacepack = {
       return Promise.reject("Chunk ID match failed");
     }
 
-    const moduleId = findCode.match(module)?.[1];
-    if (!moduleId) {
-      logger.warn("lazyLoad: Module ID match failed", find, chunk, module, new Error().stack!.substring(5));
-      return Promise.reject("Module ID match failed");
+    let moduleId: string | undefined;
+    if (module) {
+      module = processFind(module);
+      moduleId = findCode.match(module)?.[1];
+      if (!moduleId) {
+        logger.warn("lazyLoad: Module ID match failed", find, chunk, module, new Error().stack!.substring(5));
+        return Promise.reject("Module ID match failed");
+      }
     }
 
     await Promise.all(chunkIds.map((c) => webpackRequire.e(parseInt(c, 10))));
-
-    return webpackRequire(moduleId);
+    if (moduleId) {
+      return webpackRequire(moduleId);
+    }
   },
 
   filterReal(modules: WebpackModule[]) {
