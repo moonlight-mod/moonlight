@@ -164,27 +164,5 @@ if (isOverlay) {
     }
   };
 
-  // violentmonkey's document-start injector logic
-  const getOwnProp = (obj: any, key: any, defVal?: any) => {
-    try {
-      if (obj && Object.hasOwn(obj, key)) {
-        defVal = obj[key];
-      }
-    } catch {
-      // noop
-    }
-    return defVal;
-  };
-  const elemByTag = (tag: string, i?: number) => getOwnProp(document.getElementsByTagName(tag), i || 0);
-  const observer = new MutationObserver(() => {
-    if (elemByTag("*")) {
-      observer.disconnect();
-
-      setTimeout(() => {
-        window.stop();
-        doInit();
-      }, 0);
-    }
-  });
-  observer.observe(document, { childList: true, subtree: true });
+  doInit();
 }

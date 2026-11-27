@@ -17,6 +17,18 @@ function getParts(path: string) {
 }
 
 window._moonlightBrowserInit = async () => {
+  const observer = new MutationObserver((mutations) => {
+    for (const mut of mutations) {
+      for (const node of mut.addedNodes) {
+        if (node === document.documentElement) continue;
+        mut.target.removeChild(node);
+      }
+    }
+  });
+  observer.observe(document, { childList: true, subtree: true });
+  await new Promise((resolve) => window.addEventListener("load", resolve));
+  observer.disconnect();
+
   delete window._moonlightBrowserInit;
 
   // Set up a virtual filesystem with IndexedDB
@@ -165,26 +177,4 @@ window._moonlightBrowserInit = async () => {
   await window._moonlightWebLoad!();
 };
 
-// violentmonkey's document-start injector logic
-const getOwnProp = (obj: any, key: any, defVal?: any) => {
-  try {
-    if (obj && Object.hasOwn(obj, key)) {
-      defVal = obj[key];
-    }
-  } catch {
-    // noop
-  }
-  return defVal;
-};
-const elemByTag = (tag: string, i?: number) => getOwnProp(document.getElementsByTagName(tag), i || 0);
-const observer = new MutationObserver(() => {
-  if (elemByTag("*")) {
-    observer.disconnect();
-
-    setTimeout(() => {
-      window.stop();
-      window._moonlightBrowserInit!();
-    }, 0);
-  }
-});
-observer.observe(document, { childList: true, subtree: true });
+window._moonlightBrowserInit!();

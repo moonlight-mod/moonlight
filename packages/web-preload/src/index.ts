@@ -10,6 +10,18 @@ import { constants, type MoonlightBranch } from "@moonlight-mod/types";
 import type { WebEventPayloads, WebEventType } from "@moonlight-mod/types/core/event";
 
 async function load() {
+  const observer = new MutationObserver((mutations) => {
+    for (const mut of mutations) {
+      for (const node of mut.addedNodes) {
+        if (node === document.documentElement) continue;
+        mut.target.removeChild(node);
+      }
+    }
+  });
+  observer.observe(document, { childList: true, subtree: true });
+  await new Promise((resolve) => window.addEventListener("load", resolve));
+  observer.disconnect();
+
   delete window._moonlightWebLoad;
   initLogger(moonlightNode.config);
   const logger = new Logger("web-preload");
